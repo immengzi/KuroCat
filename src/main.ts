@@ -5891,6 +5891,7 @@ async function ensureDesktopVisitInitialized(): Promise<DesktopVisitManager> {
     },
       });
       desktopVisit = mgr;
+      mgr.setDesktopHudMode(resolveDesktopHudMode());
       while (pendingEarlyVisitCommands.length > 0) {
         const queued = pendingEarlyVisitCommands.shift();
         mgr.handleExternalCommand(queued);
@@ -8787,6 +8788,7 @@ function resolveDesktopHudMode(): 'auto' | 'always' | 'hidden' {
 function syncDesktopHudModeAttribute(): void {
   const mode = resolveDesktopHudMode();
   document.documentElement.dataset.hudMode = mode;
+  desktopVisit?.setDesktopHudMode(mode);
   if (mode === 'hidden') {
     if (desktopHudLeaveTimer !== null) {
       window.clearTimeout(desktopHudLeaveTimer);
